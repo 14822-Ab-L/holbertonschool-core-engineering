@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/chat.js" defer></script>
+</head>
+<body>
+    <main class="chat-container">
+        <h1>WebSocket Chat</h1>
+
+        <p id="connection-status">Connecting...</p>
+
+        <section id="messages" class="messages">
+            <p class="placeholder">Your messages will appear here.</p>
+        </section>
+
+        <form id="message-form">
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Type a message..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit" id="send-button">Send</button>
+        </form>
+    </main>
+</body>
+</html>

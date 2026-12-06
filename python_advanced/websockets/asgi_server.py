@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Starlette ASGI application with a WebSocket echo endpoint."""
+"""Starlette ASGI application with a browser-based WebSocket client."""
+
+from pathlib import Path
 
 from starlette.applications import Starlette
-from starlette.responses import HTMLResponse
-from starlette.routing import Route, WebSocketRoute
+from starlette.responses import FileResponse
+from starlette.routing import Route, WebSocketRoute, Mount
+from starlette.staticfiles import StaticFiles
 from starlette.websockets import WebSocketDisconnect
 
 
+BASE_DIR = Path(__file__).resolve().parent
+
+
 async def homepage(request):
-    """Return the WebSocket Echo HTML page."""
-    return HTMLResponse("<h1>WebSocket Echo</h1>")
+    """Serve the browser client homepage."""
+    return FileResponse(BASE_DIR / "index.html")
 
 
 async def websocket_endpoint(websocket):
@@ -27,4 +33,9 @@ async def websocket_endpoint(websocket):
 app = Starlette(routes=[
     Route("/", homepage),
     WebSocketRoute("/ws", websocket_endpoint),
+    Mount(
+        "/static",
+        app=StaticFiles(directory=BASE_DIR),
+        name="static"
+    ),
 ])
